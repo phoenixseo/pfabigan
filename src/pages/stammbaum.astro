@@ -40,7 +40,6 @@ const layout = [
   ...Array.from({ length: 4 }, (_, k) => ({ i: 4 + k, col: 2, row: 1 + k * 2, span: 2 })),
   { i: 2, col: 3, row: 1, span: 4 },
   { i: 3, col: 3, row: 5, span: 4 },
-  { i: 1, col: 4, row: 1, span: 8 },
 ];
 
 function yr(date?: string): string {
@@ -64,7 +63,6 @@ const gens = [
   { title: 'Urgroßeltern', from: 8, to: 15 },
   { title: 'Großeltern', from: 4, to: 7 },
   { title: 'Eltern', from: 2, to: 3 },
-  { title: 'Frank Pfabigan', from: 1, to: 1 },
 ];
 
 const publicPersons = persons
@@ -84,6 +82,9 @@ const siblings = publicPersons.filter(
     p.parents?.Vater === selfParents.Vater &&
     p.parents?.Mutter === selfParents.Mutter,
 );
+// Letzte Generation (rechts): Frank und seine Geschwister auf einer Ebene
+const gen0 = [byId.get('I0000'), ...siblings].filter((p): p is P => !!p);
+const gen0Label = gen0.map((p) => p.given).join(' und ');
 ---
 <Base
   title="Stammbaum | Familie Pfabigan"
@@ -107,9 +108,9 @@ const siblings = publicPersons.filter(
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-8">
-    <h2 class="font-display text-3xl">Ahnentafel</h2>
-    <p class="mt-2 hidden text-sm text-muted md:block">Frank Pfabigan und seine Vorfahren – rechts steht Frank, nach links geht es generationenweise zurück.</p>
-    <p class="mt-2 text-sm text-muted md:hidden">Generationenweise: von den Urgroßeltern oben bis zu Frank unten.</p>
+    <h2 class="font-display text-3xl">Die Familie in vier Generationen</h2>
+    <p class="mt-2 hidden text-sm text-muted md:block">Vier Generationen: rechts {gen0Label}, nach links geht es generationenweise zu den Vorfahren.</p>
+    <p class="mt-2 text-sm text-muted md:hidden">Generationenweise: von den Urgroßeltern oben bis zu {gen0Label} unten.</p>
 
     <!-- Desktop: Baum mit 4 Generationen -->
     <div
@@ -124,7 +125,6 @@ const siblings = publicPersons.filter(
               class:list={[
                 'relative flex min-h-[4.2rem] items-center rounded-xl border px-3 py-2',
                 p && !p.privat ? 'border-line bg-card' : 'border-dashed border-line',
-                p?.self ? 'border-forest bg-forest text-paper' : '',
                 i >= 2
                   ? "after:absolute after:right-[-12px] after:top-1/2 after:h-px after:w-3 after:-translate-y-1/2 after:bg-line after:content-['']"
                   : '',
@@ -139,12 +139,12 @@ const siblings = publicPersons.filter(
               )}
               {p && !p.privat ? (
                 <div class="min-w-0 leading-tight">
-                  <div class:list={['text-[0.6rem] font-semibold uppercase tracking-[0.18em]', p.self ? 'text-paper/70' : 'text-gold']}>
+                  <div class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold">
                     {p.family === 'Unbekannt' ? 'Name unbekannt' : p.family}
                   </div>
-                  <div class:list={['font-display text-[0.98rem]', p.self ? 'text-paper' : 'text-ink']}>{p.given}</div>
+                  <div class="font-display text-[0.98rem] text-ink">{p.given}</div>
                   {dates(p) && (
-                    <div class:list={['text-[0.72rem]', p.self ? 'text-paper/70' : 'text-muted']}>
+                    <div class="text-[0.72rem] text-muted">
                       {dates(p)}{est(p) ? ' (geschätzt)' : ''}
                     </div>
                   )}
@@ -155,6 +155,32 @@ const siblings = publicPersons.filter(
               ) : (
                 <span class="text-sm italic text-muted">{p ? 'privat' : 'unbekannt'}</span>
               )}
+            </div>
+          );
+        })
+      }
+      {
+        gen0.map((p, idx) => {
+          const span = Math.max(1, Math.floor(8 / gen0.length));
+          const row = 1 + idx * span;
+          return (
+            <div
+              class="relative flex min-h-[4.2rem] items-center rounded-xl border border-line bg-card px-3 py-2"
+              style={`grid-column: 4; grid-row: ${row} / span ${span};`}
+            >
+              <span aria-hidden="true" class="absolute left-[-12px] top-1/2 h-px w-3 -translate-y-1/2 bg-line" />
+              <div class="min-w-0 leading-tight">
+                <div class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold">
+                  {p.family === 'Unbekannt' ? 'Name unbekannt' : p.family}
+                </div>
+                <div class="font-display text-[0.98rem] text-ink">{p.given}</div>
+                {dates(p) && (
+                  <div class="text-[0.72rem] text-muted">
+                    {dates(p)}{est(p) ? ' (geschätzt)' : ''}
+                  </div>
+                )}
+                {p.birthFamily && <div class="text-[0.72rem] text-muted">geb. {p.birthFamily}</div>}
+              </div>
             </div>
           );
         })
@@ -188,14 +214,21 @@ const siblings = publicPersons.filter(
           </ul>
         </div>
       ))}
+      <div>
+        <h3 class="font-display text-xl">{gen0Label}</h3>
+        <ul class="mt-3 space-y-2">
+          {gen0.map((p) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-line bg-card px-4 py-2">
+              <span class="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold">
+                {p.family === 'Unbekannt' ? 'Name unbekannt' : p.family}
+              </span>
+              <span class="font-display">{p.given}</span>
+              <span class="text-xs text-muted">{dates(p)}{est(p) ? ' (geschätzt)' : ''}{p.birthFamily ? `geb. ${p.birthFamily}` : ''}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
-
-    {siblings.length > 0 && (
-      <p class="mt-6 text-sm text-muted">
-        Geschwister von Frank:{' '}
-        <span class="text-ink">{siblings.map((s) => `${s.given} ${s.family}`).join(', ')}</span>
-      </p>
-    )}
 
     <p class="mt-6 text-xs text-muted">(geschätzt) = unsichere Jahreszahl aus der Quelle. Stand des Exports: {data.stand}.</p>
   </section>
