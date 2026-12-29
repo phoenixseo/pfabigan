@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import familie from '../assets/familie.png';
+import wappen from '../assets/wappen.png';
 import data from '../data/stammbaum.json';
 
 type P = { privat?: boolean; family?: string; self?: boolean };
@@ -53,6 +54,32 @@ const families = new Set(
     <div class="mt-4 flex flex-wrap gap-x-8 gap-y-2 px-1 text-sm">
       <a href="/stammbaum/" class="font-semibold text-forest underline-offset-4 hover:underline">Zum Stammbaum →</a>
       <a href="/frank/" class="font-semibold text-forest underline-offset-4 hover:underline">Zum Profil von Frank →</a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <div class="grid items-center gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-14">
+      <div class="mx-auto w-64 md:w-full">
+        <Image
+          src={wappen}
+          alt="Familienwappen der Familie Pfabigan: blauer Schild mit goldener Sonne und zwei verschlungenen Zweigen, darüber Helm, Krone und goldener Vogel, darunter das Spruchband"
+          widths={[300, 600]}
+          sizes="(min-width: 768px) 20rem, 60vw"
+          class="h-auto w-full"
+        />
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Wappen</p>
+        <h2 class="mt-2 font-display text-3xl">Das Familienwappen</h2>
+        <p class="mt-4 text-muted">
+          Ein blauer Schild: darin eine aufgehende goldene Sonne und zwei goldene Zweige, die sich verschlingen und oben ein
+          Herz bilden. Darüber der Helm mit Krone und einem goldenen Vogel mit ausgebreiteten Schwingen.
+        </p>
+        <figure class="mt-6 border-l-2 border-gold pl-5">
+          <blockquote class="font-display text-xl italic">Hilares · Constantes · Pro invicem</blockquote>
+          <figcaption class="mt-1 text-sm text-muted">Heiter · Standhaft · Füreinander</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

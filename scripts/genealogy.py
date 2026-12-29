@@ -46,7 +46,7 @@ def parse(path: Path) -> dict:
                 gender = clean(tds[1].get_text())
 
     name = clean(c.find("h3").get_text())
-    given, _, fam = name.partition(", ")
+    fam, _, given = name.partition(", ")
 
     ev = {}
     for tr in c.select("table.eventlist tr"):
