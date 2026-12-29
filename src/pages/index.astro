@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import familie from '../assets/familie.png';
 import wappen from '../assets/wappen.png';
 import data from '../data/stammbaum.json';
 
@@ -14,7 +13,7 @@ const families = new Set(
 ---
 <Base section="home">
   <section class="relative overflow-hidden">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-14 pt-14 md:grid-cols-[1.05fr_0.95fr] md:pb-20 md:pt-20">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12 md:pb-20 md:pt-14">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Lübeck</p>
         <h1 class="mt-4 font-display text-6xl leading-[0.95] tracking-tight md:text-7xl">
@@ -28,10 +27,14 @@ const families = new Set(
           <a href="/frank/" class="rounded-full border border-line bg-card px-6 py-3 text-sm font-semibold text-ink transition hover:border-forest">Frank Pfabigan</a>
         </div>
       </div>
-      <div>
-        <div class="overflow-hidden rounded-[2rem] border border-line bg-card shadow-xl shadow-forest/10">
-          <Image src={familie} alt="Illustration einer Familie im Garten bei Sonnenuntergang" widths={[640, 1024]} sizes="(min-width: 768px) 45vw, 92vw" class="h-auto w-full" />
-        </div>
+      <div class="flex justify-center md:justify-end">
+        <Image
+          src={wappen}
+          alt="Familienwappen der Familie Pfabigan: blauer Schild mit goldener Sonne und zwei verschlungenen Zweigen, darüber Helm, Krone und goldener Vogel, darunter das Spruchband mit dem Namen Pfabigan und dem Wahlspruch"
+          widths={[420, 720]}
+          sizes="(min-width: 768px) 420px, 80vw"
+          class="h-auto w-full max-w-[21rem] md:max-w-[24rem]"
+        />
       </div>
     </div>
   </section>
@@ -57,17 +60,8 @@ const families = new Set(
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 py-14">
-    <div class="grid items-center gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-14">
-      <div class="mx-auto w-64 md:w-full">
-        <Image
-          src={wappen}
-          alt="Familienwappen der Familie Pfabigan: blauer Schild mit goldener Sonne und zwei verschlungenen Zweigen, darüber Helm, Krone und goldener Vogel, darunter das Spruchband"
-          widths={[300, 600]}
-          sizes="(min-width: 768px) 20rem, 60vw"
-          class="h-auto w-full"
-        />
-      </div>
+  <section class="mx-auto max-w-4xl px-6 py-14">
+    <div class="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-14">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Wappen</p>
         <h2 class="mt-2 font-display text-3xl">Das Familienwappen</h2>
@@ -75,11 +69,11 @@ const families = new Set(
           Ein blauer Schild: darin eine aufgehende goldene Sonne und zwei goldene Zweige, die sich verschlingen und oben ein
           Herz bilden. Darüber der Helm mit Krone und einem goldenen Vogel mit ausgebreiteten Schwingen.
         </p>
-        <figure class="mt-6 border-l-2 border-gold pl-5">
-          <blockquote class="font-display text-xl italic">Hilares · Constantes · Pro invicem</blockquote>
-          <figcaption class="mt-1 text-sm text-muted">Heiter · Standhaft · Füreinander</figcaption>
-        </figure>
       </div>
+      <figure class="border-l-2 border-gold pl-6">
+        <blockquote class="font-display text-2xl italic leading-snug">Hilares · Constantes · Pro invicem</blockquote>
+        <figcaption class="mt-2 text-sm text-muted">Heiter · Standhaft · Füreinander</figcaption>
+      </figure>
     </div>
   </section>
 
