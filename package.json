@@ -1,0 +1,20 @@
+{
+  "name": "pfabigan",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@tailwindcss/vite": "4.2.2",
+    "astro": "6.1.4",
+    "tailwindcss": "4.2.2"
+  }
+}

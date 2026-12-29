@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import frank from '../assets/frank.png';
+
+const stations = [
+  { years: '1994–1999', title: 'JessenLenz GmbH, Lübeck', text: 'Webmaster und Layout für Print & Web' },
+  { years: '1995–1998', title: 'FH Hamburg', text: 'Studium Softwaretechnik' },
+  { years: '1999', title: 'AMF Verlag GmbH, Lübeck', text: 'Webdevelopment, Layout, Satz und Design' },
+  { years: '2000', title: 'ISION Internet AG', text: 'Webdevelopment' },
+  { years: '2001', title: 'DISTEFORA Media GmbH, Hamburg', text: 'Webdevelopment' },
+  { years: '2001–2004', title: 'Dräger Electronics Business Portals GmbH', text: 'Projektleitung und Webentwicklung' },
+  { years: '2004', title: 'Capgemini EBP', text: 'Webentwicklung' },
+  { years: '2004–2009', title: 'Exoplan', text: 'Selbständig als Webentwickler' },
+  { years: '2010–2013', title: 'Die Seologen', text: 'Selbständig im SEO' },
+  { years: 'seit 2014', title: 'PHOENIXSEO.de Frank Pfabigan e.K.', text: 'Inhaber – SEO, Google Ads und Webentwicklung in Lübeck' },
+];
+
+const themen = [
+  { title: 'SEO', text: 'Technik, Struktur und Content so aufbauen, dass Suchmaschinen die Seite verstehen und die richtigen Menschen sie finden.' },
+  { title: 'Google Ads', text: 'Suchmaschinenwerbung für die Menschen, die jetzt eine Lösung suchen – mit klaren Zielen und messbarem Ergebnis.' },
+  { title: 'Webentwicklung', text: 'Schnelle, saubere Websites: benutzerorientiert gebaut und auf das Ziel ausgerichtet, Besucher in Kunden zu verwandeln.' },
+  { title: 'Liquid Marketing', text: 'Kanäle als System denken: SEO, Ads, Content und Website greifen ineinander, statt als getrennte Kampagnen zu laufen.' },
+];
+
+const projekte = [
+  { href: 'https://phoenixseo.de/', title: 'PHOENIXSEO', text: 'Die Agentur in Lübeck – seit 2014.' },
+  { href: 'https://seo-scout.org/', title: 'SEO-Scout', text: 'Mein Fachblog zu SEO, WordPress und Webtechnik – Archiv 2007–2020.' },
+  { href: 'https://holsten-times.de/', title: 'Holsten-Times', text: 'Neues aus der Holstenstraße in Lübeck.' },
+  { href: 'https://phoenixseo.github.io/zax-wop/', title: 'Zax-Wop-Archiv', text: 'Mein erster Blog, als Markdown archiviert.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Frank Pfabigan',
+  url: 'https://pfabigan.de/frank/',
+  jobTitle: 'SEO-Berater, Inhaber von PHOENIXSEO',
+  worksFor: { '@type': 'Organization', name: 'PHOENIXSEO.de Frank Pfabigan e.K.', url: 'https://phoenixseo.de/' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Lübeck', addressCountry: 'DE' },
+  sameAs: ['https://phoenixseo.de/', 'https://seo-scout.org/', 'https://www.linkedin.com/in/seoscout'],
+};
+---
+<Base
+  title="Frank Pfabigan | Familie Pfabigan"
+  description="Frank Pfabigan aus Lübeck: SEO-Berater, Inhaber von PHOENIXSEO und Autor von seo-scout.org. Werdegang und Projekte."
+  section="frank"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-14 md:grid-cols-[1fr_auto] md:pt-20">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Profil</p>
+      <h1 class="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-7xl">Frank Pfabigan</h1>
+      <p class="mt-5 max-w-xl text-lg text-muted">
+        SEO-Berater und Inhaber von PHOENIXSEO in Lübeck. Seit 2004 im Online-Marketing – mit dem Anspruch, dass eine Website
+        nicht nur gefunden, sondern verstanden wird.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="https://phoenixseo.de/" class="rounded-full bg-forest px-5 py-2.5 text-paper transition hover:bg-forest-2">PHOENIXSEO.de</a>
+        <a href="https://seo-scout.org/" class="rounded-full border border-line bg-card px-5 py-2.5 transition hover:border-forest">SEO-Scout</a>
+        <a href="https://www.linkedin.com/in/seoscout" class="rounded-full border border-line bg-card px-5 py-2.5 transition hover:border-forest">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <Image
+        src={frank}
+        alt="Frank Pfabigan"
+        width={300}
+        height={300}
+        class="h-48 w-48 rounded-3xl object-cover ring-1 ring-line md:h-64 md:w-64"
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6">
+    <h2 class="font-display text-3xl">Über mich</h2>
+    <div class="mt-4 space-y-4 text-[1.05rem] leading-relaxed">
+      <p>
+        Wenn man mich fragt, was ich mache, könnte ich sagen: „Ich bin Geschäftsführer einer SEO-Agentur.“ Aber eigentlich bin
+        ich Übersetzer: Ich übersetze das, was dein Unternehmen großartig macht, in die Sprache, die Suchmaschinen und Menschen
+        verstehen.
+      </p>
+      <p>
+        Angefangen hat alles vor über 20 Jahren. Mich hat schon immer fasziniert, wie Google entscheidet, was relevant ist.
+        Diese Neugier wurde zu meinem Beruf. 2014 habe ich mit PHOENIXSEO in Lübeck den Ort geschaffen, an dem ich so arbeiten
+        kann, wie ich es für richtig halte: ehrlich, transparent und maßgeschneidert.
+      </p>
+      <p>
+        Ich bin kein Fan von kurzfristigen Hacks. Ob Start-up oder etablierter Konzern – mein Anspruch bleibt gleich: Ich will,
+        dass du online nicht nur gefunden, sondern verstanden wirst.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pt-16">
+    <h2 class="font-display text-3xl">Werdegang</h2>
+    <ol class="mt-6 divide-y divide-line border-y border-line">
+      {[...stations].reverse().map((s) => (
+        <li class="grid gap-1 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+          <span class="text-sm font-semibold tabular-nums text-gold">{s.years}</span>
+          <div>
+            <div class="font-medium">{s.title}</div>
+            <p class="text-sm text-muted">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pt-16">
+    <h2 class="font-display text-3xl">Schwerpunkte</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {themen.map((t) => (
+        <div class="rounded-2xl border border-line bg-card p-6">
+          <h3 class="font-display text-xl">{t.title}</h3>
+          <p class="mt-2 text-sm text-muted">{t.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pt-16">
+    <h2 class="font-display text-3xl">Projekte</h2>
+    <ul class="mt-6 space-y-3">
+      {projekte.map((p) => (
+        <li class="flex flex-wrap items-baseline gap-x-3">
+          <a class="font-semibold text-forest underline-offset-4 hover:underline" href={p.href}>{p.title}</a>
+          <span class="text-sm text-muted">{p.text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

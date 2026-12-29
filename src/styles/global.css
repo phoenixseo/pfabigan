@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f8f4ec;
+  --color-paper-2: #efe8d9;
+  --color-card: #fffdf9;
+  --color-ink: #211d16;
+  --color-muted: #6f6759;
+  --color-forest: #2e4a3b;
+  --color-forest-2: #1a2c23;
+  --color-gold: #a97f43;
+  --color-line: #e1d8c6;
+
+  --font-display: "Newsreader Variable", Newsreader, Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+}

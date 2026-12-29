@@ -1,0 +1,466 @@
+{
+ "stand": "2024-01-26",
+ "quelle": "Gramps 5.1.6",
+ "persons": [
+  {
+   "id": "I0024",
+   "gen": null,
+   "parents": {},
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0004",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Kretschmer",
+   "family": "Cäcilia",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0003",
+   "gen": 1,
+   "parents": {
+    "Vater": "I0017",
+    "Mutter": "I0015"
+   },
+   "given": "Pfabigan",
+   "family": "Bernd Holger Dietrich",
+   "birth": "1942-10-05",
+   "death": "2011-11-11",
+   "birthPlace": "Broitz, Greifenberg, Pommern, Polen",
+   "deathPlace": "Lübeck, Schleswig-Holstein, Deutschland",
+   "living": false
+  },
+  {
+   "id": "I0029",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0027",
+    "Mutter": "I0028"
+   },
+   "given": "Kunde",
+   "family": "Magdalena",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0031",
+   "gen": 2,
+   "parents": {},
+   "given": "Frömming",
+   "family": "Hans",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0008",
+   "gen": 0,
+   "parents": {
+    "Vater": "I0007",
+    "Mutter": "I0005"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0016",
+   "gen": null,
+   "parents": {},
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0027",
+   "gen": 3,
+   "parents": {
+    "Vater": "I0033",
+    "Mutter": "I0034"
+   },
+   "given": "Kunde",
+   "family": "Willi",
+   "birth": "geschätzt 1889",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0034",
+   "gen": 4,
+   "parents": {},
+   "given": "Gast",
+   "family": "Auguste",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0013",
+   "gen": 3,
+   "parents": {},
+   "given": "Laufer",
+   "family": "Josef",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0009",
+   "gen": 0,
+   "parents": {
+    "Vater": "I0007",
+    "Mutter": "I0005"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0002",
+   "gen": 1,
+   "parents": {
+    "Vater": "I0006",
+    "Mutter": "I0004"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0030",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0027",
+    "Mutter": "I0028"
+   },
+   "given": "Kunde",
+   "family": "Ruth",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0020",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Laufer",
+   "family": "Elisabeth",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0018",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Laufer",
+   "family": "Erna",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0036",
+   "gen": 3,
+   "parents": {
+    "Vater": "I0033",
+    "Mutter": "I0034"
+   },
+   "given": "Kunde",
+   "family": "Greta",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0007",
+   "gen": 1,
+   "parents": {},
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0032",
+   "gen": 1,
+   "parents": {
+    "Vater": "I0031",
+    "Mutter": "I0029"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0006",
+   "gen": 2,
+   "parents": {},
+   "given": "Kretschmer",
+   "family": "Robert Hermann Walter",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0010",
+   "gen": 0,
+   "parents": {
+    "Vater": "I0007",
+    "Mutter": "I0005"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0023",
+   "gen": null,
+   "parents": {},
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0022",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Laufer",
+   "family": "Heinrich",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0026",
+   "gen": 1,
+   "parents": {
+    "Vater": "I0025",
+    "Mutter": "I0020"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0000",
+   "gen": 0,
+   "parents": {
+    "Vater": "I0003",
+    "Mutter": "I0002"
+   },
+   "given": "Pfabigan",
+   "family": "Frank",
+   "self": true,
+   "living": true
+  },
+  {
+   "id": "I0021",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Laufer",
+   "family": "Paul",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0025",
+   "gen": 2,
+   "parents": {},
+   "given": "Unbekannt",
+   "family": "Horst",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0028",
+   "gen": 3,
+   "parents": {},
+   "given": "Unbekannt",
+   "family": "Anna",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0035",
+   "gen": 3,
+   "parents": {
+    "Vater": "I0033",
+    "Mutter": "I0034"
+   },
+   "given": "Kunde",
+   "family": "Frieda Minne Else",
+   "birth": "1889-05-03",
+   "death": "1976-05-31",
+   "birthPlace": "Varchim, Polen",
+   "deathPlace": "St. Wendel, St. Wendel, Saarland, Deutschland",
+   "living": false
+  },
+  {
+   "id": "I0015",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0027",
+    "Mutter": "I0028"
+   },
+   "given": "Frösch",
+   "family": "Anneliese Marie Charlotte",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0033",
+   "gen": 4,
+   "parents": {},
+   "given": "Kunde",
+   "family": "Karl",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0005",
+   "gen": 1,
+   "parents": {
+    "Vater": "I0006",
+    "Mutter": "I0004"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0011",
+   "gen": null,
+   "parents": {},
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0017",
+   "gen": 2,
+   "parents": {},
+   "given": "Pfabigan",
+   "family": "Adolf",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0012",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Laufer",
+   "family": "Hertha",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0037",
+   "gen": 3,
+   "parents": {
+    "Vater": "I0033",
+    "Mutter": "I0034"
+   },
+   "given": "Kunde",
+   "family": "Emma",
+   "birth": "geschätzt 1903",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0001",
+   "gen": 0,
+   "parents": {
+    "Vater": "I0003",
+    "Mutter": "I0002"
+   },
+   "privat": true,
+   "living": true
+  },
+  {
+   "id": "I0014",
+   "gen": 3,
+   "parents": {},
+   "given": "Laufer",
+   "family": "Auguste",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  },
+  {
+   "id": "I0019",
+   "gen": 2,
+   "parents": {
+    "Vater": "I0013",
+    "Mutter": "I0014"
+   },
+   "given": "Laufer",
+   "family": "Hedwig",
+   "birth": "",
+   "death": "",
+   "birthPlace": "",
+   "deathPlace": "",
+   "living": false
+  }
+ ]
+}

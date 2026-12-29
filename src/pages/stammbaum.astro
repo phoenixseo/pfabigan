@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/stammbaum.json';
+
+type P = {
+  id: string;
+  gen?: number | null;
+  parents?: Record<string, string>;
+  given?: string;
+  family?: string;
+  birth?: string;
+  death?: string;
+  birthPlace?: string;
+  deathPlace?: string;
+  privat?: boolean;
+  self?: boolean;
+};
+
+const persons = data.persons as unknown as P[];
+const byId = new Map(persons.map((p) => [p.id, p]));
+
+// Ahnentafel: 4 Generationen. Slots wie im Binaerbaum: 1 = Frank, 2 = Vater, 3 = Mutter, ...
+const slots: (P | null | undefined)[] = new Array(16).fill(null);
+slots[1] = byId.get('I0000');
+for (let i = 1; i < 8; i++) {
+  const p = slots[i];
+  if (!p) continue;
+  const fa = p.parents?.Vater;
+  const mo = p.parents?.Mutter;
+  if (fa) slots[i * 2] = byId.get(fa) ?? null;
+  if (mo) slots[i * 2 + 1] = byId.get(mo) ?? null;
+}
+const children = new Set<number>();
+for (let i = 1; i < 8; i++) if (slots[i]) children.add(i);
+
+const layout = [
+  ...Array.from({ length: 8 }, (_, k) => ({ i: 8 + k, col: 1, row: 1 + k, span: 1 })),
+  ...Array.from({ length: 4 }, (_, k) => ({ i: 4 + k, col: 2, row: 1 + k * 2, span: 2 })),
+  { i: 2, col: 3, row: 1, span: 4 },
+  { i: 3, col: 3, row: 5, span: 4 },
+  { i: 1, col: 4, row: 1, span: 8 },
+];
+
+function yr(date?: string): string {
+  const m = (date || '').match(/\d{4}/);
+  return m ? m[0] : '';
+}
+function dates(p: P): string {
+  if (p.self) return '';
+  const b = yr(p.birth);
+  const d = yr(p.death);
+  if (b && d) return `${b} – ${d}`;
+  if (b) return `* ${b}`;
+  if (d) return `† ${d}`;
+  return '';
+}
+function est(p: P): boolean {
+  return /geschätzt/i.test(p.birth || '') || /geschätzt/i.test(p.death || '');
+}
+
+const gens = [
+  { title: 'Urgroßeltern', from: 8, to: 15 },
+  { title: 'Großeltern', from: 4, to: 7 },
+  { title: 'Eltern', from: 2, to: 3 },
+  { title: 'Frank Pfabigan', from: 1, to: 1 },
+];
+
+const publicPersons = persons
+  .filter((p) => !p.privat && !p.self)
+  .sort((a, b) =>
+    (a.family || '').localeCompare(b.family || '', 'de') || (a.given || '').localeCompare(b.given || '', 'de'),
+  );
+const privatCount = persons.filter((p) => p.privat).length;
+---
+<Base
+  title="Stammbaum | Familie Pfabigan"
+  description="Der Stammbaum der Familie Pfabigan aus Lübeck – vier Generationen zurück, datenschutzfreundlich aufbereitet."
+  section="stammbaum"
+>
+  <section class="mx-auto max-w-6xl px-6 pb-6 pt-14 md:pt-20">
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Genealogie</p>
+    <h1 class="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-7xl">Stammbaum</h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted">
+      Die Vorfahren der Familie Pfabigan – zurück bis in die vierte Generation. Die Daten stammen aus einem Gramps-Export
+      (Stand Januar 2024).
+    </p>
+    <p class="mt-4 inline-flex max-w-3xl items-start gap-3 rounded-2xl bg-paper-2 px-5 py-4 text-sm text-muted">
+      <span aria-hidden="true" class="text-forest">🔒</span>
+      <span>
+        <strong class="font-semibold text-ink">Datenschutz:</strong> Lebende Personen werden nicht genannt und erscheinen als
+        „privat“. Adressen, Telefonnummern und Quellen sind nicht Teil dieser Seite.
+      </span>
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-8">
+    <h2 class="font-display text-3xl">Ahnentafel</h2>
+    <p class="mt-2 hidden text-sm text-muted md:block">Frank Pfabigan und seine Vorfahren – rechts steht Frank, nach links geht es generationenweise zurück.</p>
+    <p class="mt-2 text-sm text-muted md:hidden">Generationenweise: von den Urgroßeltern oben bis zu Frank unten.</p>
+
+    <!-- Desktop: Baum mit 4 Generationen -->
+    <div
+      class="mt-8 hidden gap-3 md:grid"
+      style="grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(4.2rem, 1fr));"
+    >
+      {
+        layout.map(({ i, col, row, span }) => {
+          const p = slots[i];
+          return (
+            <div
+              class:list={[
+                'relative flex min-h-[4.2rem] items-center rounded-xl border px-3 py-2',
+                p && !p.privat ? 'border-line bg-card' : 'border-dashed border-line',
+                p?.self ? 'border-forest bg-forest text-paper' : '',
+                i >= 2
+                  ? "after:absolute after:right-[-12px] after:top-1/2 after:h-px after:w-3 after:-translate-y-1/2 after:bg-line after:content-['']"
+                  : '',
+                i >= 2 && i % 2 === 0
+                  ? "before:absolute before:right-[-6.5px] before:top-1/2 before:h-[calc(100%+0.75rem)] before:w-px before:bg-line before:content-['']"
+                  : '',
+              ]}
+              style={`grid-column: ${col}; grid-row: ${row} / span ${span};`}
+            >
+              {children.has(i) && (
+                <span aria-hidden="true" class="absolute left-[-12px] top-1/2 h-px w-3 -translate-y-1/2 bg-line" />
+              )}
+              {p && !p.privat ? (
+                <div class="min-w-0 leading-tight">
+                  <div class:list={['text-[0.6rem] font-semibold uppercase tracking-[0.18em]', p.self ? 'text-paper/70' : 'text-gold']}>
+                    {p.family === 'Unbekannt' ? 'Name unbekannt' : p.family}
+                  </div>
+                  <div class:list={['font-display text-[0.98rem]', p.self ? 'text-paper' : 'text-ink']}>{p.given}</div>
+                  {dates(p) && (
+                    <div class:list={['text-[0.72rem]', p.self ? 'text-paper/70' : 'text-muted']}>
+                      {dates(p)}{est(p) ? ' (geschätzt)' : ''}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <span class="text-sm italic text-muted">{p ? 'privat' : 'unbekannt'}</span>
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <!-- Mobile: Liste nach Generationen -->
+    <div class="mt-8 space-y-8 md:hidden">
+      {gens.map((g) => (
+        <div>
+          <h3 class="font-display text-xl">{g.title}</h3>
+          <ul class="mt-3 space-y-2">
+            {Array.from({ length: g.to - g.from + 1 }, (_, k) => g.from + k).map((i) => {
+              const p = slots[i];
+              return (
+                <li class="flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-line bg-card px-4 py-2">
+                  {p && !p.privat ? (
+                    <>
+                      <span class="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold">
+                        {p.family === 'Unbekannt' ? 'Name unbekannt' : p.family}
+                      </span>
+                      <span class="font-display">{p.given}</span>
+                      <span class="text-xs text-muted">{dates(p)}{est(p) ? ' (geschätzt)' : ''}</span>
+                    </>
+                  ) : (
+                    <span class="text-sm italic text-muted">{p ? 'privat' : 'unbekannt'}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-6 text-xs text-muted">(geschätzt) = unsichere Jahreszahl aus der Quelle. Stand des Exports: {data.stand}.</p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-10">
+    <h2 class="font-display text-3xl">Personen im Stammbaum</h2>
+    <p class="mt-2 text-sm text-muted">
+      {publicPersons.length} verstorbene Personen mit Daten; {privatCount} weitere Personen bleiben aus Datenschutzgründen ungenannt.
+    </p>
+    <ul class="mt-6 grid gap-x-10 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+      {publicPersons.map((p) => (
+        <li class="flex items-baseline justify-between gap-3 border-b border-line/70 py-2 text-sm">
+          <span><span class="text-muted">{p.family},</span> {p.given}</span>
+          <span class="whitespace-nowrap text-xs text-muted">{dates(p)}{est(p) ? '*' : ''}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
