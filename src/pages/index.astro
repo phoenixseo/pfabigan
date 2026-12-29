@@ -30,7 +30,7 @@ const families = new Set(
       <div class="flex justify-center md:justify-end">
         <Image
           src={wappen}
-          alt="Familienwappen der Familie Pfabigan: blauer Schild mit goldener Sonne und zwei verschlungenen Zweigen, darüber Helm, Krone und goldener Phönix, darunter das Spruchband mit dem Namen Pfabigan und dem Wahlspruch"
+          alt="Familienwappen der Familie Pfabigan: blauer Schild mit goldener Sonne und zwei verschlungenen Bohnenranken, darüber Helm, Krone und ein aus roten Flammen aufsteigender goldener Phönix, darunter das Spruchband mit dem Namen Pfabigan und dem Wahlspruch"
           widths={[420, 720]}
           sizes="(min-width: 768px) 420px, 80vw"
           class="h-auto w-full max-w-[21rem] md:max-w-[24rem]"
@@ -60,21 +60,41 @@ const families = new Set(
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-6 py-14">
-    <div class="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-14">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Wappen</p>
-        <h2 class="mt-2 font-display text-3xl">Das Familienwappen</h2>
-        <p class="mt-4 text-muted">
-          Ein blauer Schild: darin eine aufgehende goldene Sonne und zwei goldene Zweige, die sich verschlingen und oben ein
-          Herz bilden. Darüber der Helm mit Krone und einem goldenen Phönix mit ausgebreiteten Schwingen.
-        </p>
+  <section class="mx-auto max-w-5xl px-6 py-14">
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Wappen</p>
+    <h2 class="mt-2 font-display text-3xl">Das Familienwappen</h2>
+    <p class="mt-4 max-w-2xl text-muted">
+      Ein blauer Schild mit aufgehender Sonne und zwei Bohnenranken, darüber der Helm mit dem Phönix – jedes Element mit
+      seiner eigenen Bedeutung.
+    </p>
+    <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-card p-6">
+        <dt class="font-display text-xl">Aufgehende Sonne</dt>
+        <dd class="mt-2 text-sm text-muted">Optimismus, der Glaube an das Gute.</dd>
       </div>
-      <figure class="border-l-2 border-gold pl-6">
-        <blockquote class="font-display text-2xl italic leading-snug">Hilares · Constantes · Pro invicem</blockquote>
-        <figcaption class="mt-2 text-sm text-muted">Heiter · Standhaft · Füreinander</figcaption>
-      </figure>
-    </div>
+      <div class="rounded-2xl border border-line bg-card p-6">
+        <dt class="font-display text-xl">Bohnenranken</dt>
+        <dd class="mt-2 text-sm text-muted">
+          Sie wachsen immer weiter nach oben – Ausdauer – und geben einander Halt – Unterstützung. Die Bohne spielt zugleich
+          auf Fabian an.
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-line bg-card p-6">
+        <dt class="font-display text-xl">Blau und Gold</dt>
+        <dd class="mt-2 text-sm text-muted">Verlässlichkeit und Zuversicht.</dd>
+      </div>
+      <div class="rounded-2xl border border-line bg-card p-6">
+        <dt class="font-display text-xl">Der Phönix</dt>
+        <dd class="mt-2 text-sm text-muted">
+          Frontal, mit symmetrischen Schwingen, den Kopf nach links gewendet, aus roten Flammen aufsteigend. Er steht für das
+          Weitermachen nach Niederlagen.
+        </dd>
+      </div>
+    </dl>
+    <figure class="mt-10 border-l-2 border-gold pl-5">
+      <blockquote class="font-display text-2xl italic leading-snug">Hilares · Constantes · Pro invicem</blockquote>
+      <figcaption class="mt-2 text-sm text-muted">Heiter · Standhaft · Füreinander</figcaption>
+    </figure>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-14">
