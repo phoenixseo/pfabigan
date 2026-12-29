@@ -6,6 +6,7 @@ Privacy-Regeln:
   ODER Generation >= 2 im Stammbaum (Grosseltern und aelter -> nachweislich vor 1930 geboren,
   heute niemand mehr am Leben)
 - Frank selbst: Name ja (er hat hier ein Profil), Datum nein
+- NAME_ONLY: lebende Personen, deren Namen Frank freigegeben hat (nur Name, keine Daten)
 - alle uebrigen: "privat" (Name, Daten, Orte werden nicht ausgegeben)
 - Adressen, Telefon, Quellen, Notizen: werden nie uebernommen
 
@@ -26,6 +27,8 @@ SELF = "I0000"  # Frank Pfabigan
 # Freigaben, die Franks Zustimmung brauchen (hier nur, falls spaeter noetig)
 PUBLIC_EXTRA: set[str] = set()
 SEALED: set[str] = set()  # niemals namentlich nennen, auch wenn tot
+# Lebende Personen, deren Namen freigegeben sind (Frank: "Mutter und Schwester nennen") -> nur Name, keine Daten
+NAME_ONLY: set[str] = {"I0001", "I0002"}  # Sandra Pfabigan, Helga Heidelore Pfabigan
 
 
 def clean(s: str) -> str:
@@ -47,6 +50,12 @@ def parse(path: Path) -> dict:
 
     name = clean(c.find("h3").get_text())
     fam, _, given = name.partition(", ")
+    birth_name = ""
+    for tr in c.select(".infolist tr"):
+        tds = tr.find_all("td")
+        if len(tds) >= 2 and clean(tds[0].get_text()) == "Geburtsname":
+            birth_name = clean(tds[1].get_text())
+            break
 
     ev = {}
     for tr in c.select("table.eventlist tr"):
@@ -76,6 +85,7 @@ def parse(path: Path) -> dict:
         "id": gid,
         "given": given,
         "family": fam,
+        "birthName": birth_name,
         "gender": gender,
         "birth": ev.get("Geburt", {}),
         "death": ev.get("Tod", {}),
@@ -129,6 +139,11 @@ def main() -> None:
         e = {"id": p["id"], "gen": gen.get(p["id"]), "parents": p["parents"]}
         if p["id"] == SELF:
             e.update({"given": p["given"], "family": p["family"], "self": True, "living": True})
+        elif p["id"] in NAME_ONLY:
+            e.update({"given": p["given"], "family": p["family"], "living": True})
+            bf, _, _ = p.get("birthName", "").partition(", ")
+            if bf and bf != p["family"]:
+                e["birthFamily"] = bf
         elif is_public(p):
             e.update(
                 {

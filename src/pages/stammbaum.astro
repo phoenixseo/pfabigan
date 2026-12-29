@@ -14,6 +14,8 @@ type P = {
   deathPlace?: string;
   privat?: boolean;
   self?: boolean;
+  living?: boolean;
+  birthFamily?: string;
 };
 
 const persons = data.persons as unknown as P[];
@@ -71,6 +73,17 @@ const publicPersons = persons
     (a.family || '').localeCompare(b.family || '', 'de') || (a.given || '').localeCompare(b.given || '', 'de'),
   );
 const privatCount = persons.filter((p) => p.privat).length;
+const deceasedCount = publicPersons.filter((p) => !p.living).length;
+const livingNamed = publicPersons.length - deceasedCount;
+
+// Geschwister von Frank (gleiche Eltern, nicht er selbst)
+const selfParents = byId.get('I0000')?.parents ?? {};
+const siblings = publicPersons.filter(
+  (p) =>
+    p.id !== 'I0000' &&
+    p.parents?.Vater === selfParents.Vater &&
+    p.parents?.Mutter === selfParents.Mutter,
+);
 ---
 <Base
   title="Stammbaum | Familie Pfabigan"
@@ -87,8 +100,8 @@ const privatCount = persons.filter((p) => p.privat).length;
     <p class="mt-4 inline-flex max-w-3xl items-start gap-3 rounded-2xl bg-paper-2 px-5 py-4 text-sm text-muted">
       <span aria-hidden="true" class="text-forest">🔒</span>
       <span>
-        <strong class="font-semibold text-ink">Datenschutz:</strong> Lebende Personen werden nicht genannt und erscheinen als
-        „privat“. Adressen, Telefonnummern und Quellen sind nicht Teil dieser Seite.
+        <strong class="font-semibold text-ink">Datenschutz:</strong> Lebende Personen erscheinen ohne Lebensdaten; wer nicht
+        genannt werden soll, steht als „privat“. Adressen, Telefonnummern und Quellen sind nicht Teil dieser Seite.
       </span>
     </p>
   </section>
@@ -135,6 +148,9 @@ const privatCount = persons.filter((p) => p.privat).length;
                       {dates(p)}{est(p) ? ' (geschätzt)' : ''}
                     </div>
                   )}
+                  {p.birthFamily && (
+                    <div class="text-[0.72rem] text-muted">geb. {p.birthFamily}</div>
+                  )}
                 </div>
               ) : (
                 <span class="text-sm italic text-muted">{p ? 'privat' : 'unbekannt'}</span>
@@ -161,7 +177,7 @@ const privatCount = persons.filter((p) => p.privat).length;
                         {p.family === 'Unbekannt' ? 'Name unbekannt' : p.family}
                       </span>
                       <span class="font-display">{p.given}</span>
-                      <span class="text-xs text-muted">{dates(p)}{est(p) ? ' (geschätzt)' : ''}</span>
+                      <span class="text-xs text-muted">{dates(p)}{est(p) ? ' (geschätzt)' : ''}{p.birthFamily ? `geb. ${p.birthFamily}` : ''}</span>
                     </>
                   ) : (
                     <span class="text-sm italic text-muted">{p ? 'privat' : 'unbekannt'}</span>
@@ -174,18 +190,28 @@ const privatCount = persons.filter((p) => p.privat).length;
       ))}
     </div>
 
+    {siblings.length > 0 && (
+      <p class="mt-6 text-sm text-muted">
+        Geschwister von Frank:{' '}
+        <span class="text-ink">{siblings.map((s) => `${s.given} ${s.family}`).join(', ')}</span>
+      </p>
+    )}
+
     <p class="mt-6 text-xs text-muted">(geschätzt) = unsichere Jahreszahl aus der Quelle. Stand des Exports: {data.stand}.</p>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-10">
     <h2 class="font-display text-3xl">Personen im Stammbaum</h2>
     <p class="mt-2 text-sm text-muted">
-      {publicPersons.length} verstorbene Personen mit Daten; {privatCount} weitere Personen bleiben aus Datenschutzgründen ungenannt.
+      {deceasedCount} verstorbene Personen, {livingNamed} lebende mit Namen; {privatCount} weitere Personen bleiben aus
+      Datenschutzgründen ungenannt.
     </p>
     <ul class="mt-6 grid gap-x-10 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
       {publicPersons.map((p) => (
         <li class="flex items-baseline justify-between gap-3 border-b border-line/70 py-2 text-sm">
-          <span><span class="text-muted">{p.family},</span> {p.given}</span>
+          <span>
+            <span class="text-muted">{p.family},</span> {p.given}{p.birthFamily && <span class="text-muted"> (geb. {p.birthFamily})</span>}
+          </span>
           <span class="whitespace-nowrap text-xs text-muted">{dates(p)}{est(p) ? '*' : ''}</span>
         </li>
       ))}

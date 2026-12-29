@@ -4,9 +4,9 @@ import { Image } from 'astro:assets';
 import wappen from '../assets/wappen.png';
 import data from '../data/stammbaum.json';
 
-type P = { privat?: boolean; family?: string; self?: boolean };
+type P = { privat?: boolean; family?: string; self?: boolean; living?: boolean };
 const persons = data.persons as unknown as P[];
-const deceased = persons.filter((p) => !p.privat && !p.self).length;
+const deceased = persons.filter((p) => !p.privat && !p.self && !p.living).length;
 const families = new Set(
   persons.filter((p) => !p.privat && p.family && p.family !== 'Unbekannt').map((p) => p.family),
 ).size;
@@ -82,8 +82,8 @@ const families = new Set(
       <h2 class="font-display text-2xl">Über diese Seite</h2>
       <p class="mt-3 text-sm text-muted">
         pfabigan.de ist die Seite der Familie Pfabigan. Der Stammbaum stammt aus einem Gramps-Export (Stand Januar 2024) und ist
-        datenschutzfreundlich aufbereitet: Lebende Personen erscheinen als „privat“, Adressen und Kontaktdaten sind nicht Teil
-        dieser Seite.
+        datenschutzfreundlich aufbereitet: Lebende Personen erscheinen ohne Lebensdaten, wer nicht genannt werden soll, steht als
+        „privat“. Adressen und Kontaktdaten sind nicht Teil dieser Seite.
       </p>
     </div>
   </section>

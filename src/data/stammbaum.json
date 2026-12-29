@@ -139,8 +139,10 @@
     "Vater": "I0006",
     "Mutter": "I0004"
    },
-   "privat": true,
-   "living": true
+   "given": "Helga Heidelore",
+   "family": "Pfabigan",
+   "living": true,
+   "birthFamily": "Kretschmer"
   },
   {
    "id": "I0030",
@@ -432,7 +434,8 @@
     "Vater": "I0003",
     "Mutter": "I0002"
    },
-   "privat": true,
+   "given": "Sandra",
+   "family": "Pfabigan",
    "living": true
   },
   {

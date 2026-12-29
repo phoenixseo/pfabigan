@@ -13,6 +13,7 @@ und schreibt `src/data/stammbaum.json`:
 
 - öffentlich: Personen mit Sterbedatum, mit Geburtsjahr ≤ 1915 oder ab Generation 2 (Großeltern und älter)
 - Frank selbst: Name ja, Geburtsdatum nein
+- freigegebene Lebende (`NAME_ONLY` in `scripts/genealogy.py`): nur Name, keine Lebensdaten (aktuell Mutter und Schwester)
 - alle übrigen: `privat` (Name, Daten, Orte werden nicht ausgegeben)
 - Adressen, Telefonnummern, Quellen, Notizen: werden nie übernommen
 
